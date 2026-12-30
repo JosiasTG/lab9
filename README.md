@@ -4,7 +4,7 @@ Microservicio demo con Quarkus + Panache + MySQL para consultar stock de product
 
 ## Requisitos
 
-- Java 17+
+- JDK 17
 - Maven 3.9+
 - Docker o una instancia de MySQL 8+
 
