@@ -1,0 +1,31 @@
+# Maven y Quarkus
+target/
+.quarkus/
+.quarkus-cli/
+*.class
+*.log
+
+# IntelliJ IDEA, Eclipse y VS Code
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.classpath
+.project
+.settings/
+.vscode/
+
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+application-local.properties
+*.jks
+*.p12
+*.key
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
