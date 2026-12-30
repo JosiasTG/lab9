@@ -28,14 +28,34 @@ public class ProductoResource {
     @GET
     @Path("/{sku}/stock")
     public StockProductoResponse consultarStockPorSku(@PathParam("sku") String sku) {
-        // Completar el método para consultar el stock de un producto por su SKU
-        return null;
+        return productoRepository.buscarPorSku(sku)
+                .map(this::toStockResponse)
+                .orElseThrow(NotFoundException::new);
     }
 
     @GET
     @Path("/stock-bajo/{umbral}")
     public List<StockProductoResponse> listarStockBajo(@PathParam("umbral") Integer umbral) {
-        // Completar el método para listar productos con stock bajo un umbral
-        return null;
+        return productoRepository.listarConStockMenorIgualA(umbral)
+                .stream()
+                .map(this::toStockResponse)
+                .toList();
+    }
+
+    @GET
+    @Path("/disponibles")
+    public List<Producto> listarDisponibles() {
+        return productoRepository.listarDisponibles();
+    }
+
+    @GET
+    @Path("/agotados")
+    public List<Producto> listarAgotados() {
+        return productoRepository.listarAgotados();
+    }
+
+    private StockProductoResponse toStockResponse(Producto producto) {
+        return new StockProductoResponse(
+                producto.sku, producto.nombre, producto.stock, producto.precio);
     }
 }
